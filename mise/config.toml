@@ -3,6 +3,7 @@ idiomatic_version_file_enable_tools = ["python", "node", "java", "go"]
 python.github_attestations = false
 python.uv_venv_auto = "source"
 minimum_release_age = "2d"
+trusted_config_paths = ["~/dev"]
 
 [tools]
 node = "latest"
