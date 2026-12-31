@@ -64,8 +64,7 @@ show_status_bar = true
 show_extensions_warning = false
 
 [bootstrap.settings.macos.defaults."com.apple.dock"]
-tilesize = 53.0
-largesize = 66.0
+tilesize = 48.0
 mru-spaces = false
 
 [bootstrap.settings.macos.defaults."com.apple.finder"]
