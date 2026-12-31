@@ -1,0 +1,12 @@
+export HOMEBREW_PREFIX="/opt/homebrew"
+export PATH="$HOMEBREW_PREFIX/bin:$HOMEBREW_PREFIX/sbin:$PATH"
+
+export PATH="$HOME/.local/bin:$PATH"
+export PATH="$HOMEBREW_PREFIX/opt/make/libexec/gnubin:$PATH"
+
+if [[ -f /Users/Shared/.certificates/zscaler_bundle.pem && -f /Users/Shared/.certificates/zscaler.pem ]]; then
+    export REQUESTS_CA_BUNDLE=/Users/Shared/.certificates/zscaler_bundle.pem
+    export CURL_CA_BUNDLE=/Users/Shared/.certificates/zscaler.pem
+    export NODE_EXTRA_CA_CERTS=/Users/Shared/.certificates/zscaler.pem
+    export SSL_CERT_FILE=/Users/Shared/.certificates/zscaler_bundle.pem
+fi

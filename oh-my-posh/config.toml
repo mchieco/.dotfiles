@@ -1,0 +1,109 @@
+"$schema" = 'https://raw.githubusercontent.com/JanDeDobeleer/oh-my-posh/main/themes/schema.json'
+cursor_style = 'blinking_bar'
+version = 4
+final_space = true
+
+[[blocks]]
+  type = 'prompt'
+  alignment = 'left'
+  newline = true
+
+  [[blocks.segments]]
+    template = ' {{ .Path }} '
+    foreground = '#83a598'
+    type = 'path'
+    style = 'plain'
+
+    [blocks.segments.options]
+      folder_separator_icon = '/'
+      style = 'full'
+
+  [[blocks.segments]]
+    template = 'git:<#d3869b>{{ .HEAD }}</>{{ if gt .Ahead 0 }} ahead:{{ .Ahead }}{{ end }}{{ if gt .Behind 0 }} behind:{{ .Behind }}{{ end }}{{ if or (gt .Working.Added 0) (gt .Working.Modified 0) (gt .Working.Deleted 0) }} unstaged{{ end }}{{ if .Staging.Changed }} staged{{ end }}{{ if gt .Working.Untracked 0 }} untracked:{{ .Working.Untracked }}{{ end }}{{ if gt .Working.Unmerged 0 }} conflicts:{{ .Working.Unmerged }}{{ end }}{{ if gt .StashCount 0 }} stash:{{ .StashCount }}{{ end }} '
+    foreground = '#8ec07c'
+    type = 'git'
+    style = 'plain'
+
+    [blocks.segments.options]
+      branch_icon = ''
+      cherry_pick_icon = 'cherry-pick:'
+      commit_icon = 'commit:'
+      merge_icon = 'merge:'
+      no_commits_icon = 'unborn:'
+      rebase_icon = 'rebase:'
+      revert_icon = 'revert:'
+      tag_icon = 'tag:'
+
+  [[blocks.segments]]
+    template = 'python:{{ if .Full }}{{ .Full }}{{ else }}unavailable{{ end }} '
+    foreground = '#fabd2f'
+    type = 'python'
+    style = 'plain'
+
+    [blocks.segments.options]
+      display_mode = 'context'
+      folder_name_fallback = false
+      project_files = ['pyproject.toml', 'uv.lock', 'setup.py', 'setup.cfg', 'requirements.txt', 'Pipfile']
+      tooling = ['python', 'python3', 'pyenv', 'py']
+
+  [[blocks.segments]]
+    template = '({{ .Venv }}) '
+    foreground = '#fabd2f'
+    type = 'python'
+    style = 'plain'
+
+    [blocks.segments.options]
+      display_mode = 'environment'
+      folder_name_fallback = false
+
+  [[blocks.segments]]
+    template = 'node:{{ if .Full }}{{ .Full }}{{ else }}unavailable{{ end }} '
+    foreground = '#b8bb26'
+    type = 'node'
+    style = 'plain'
+
+    [blocks.segments.options]
+      display_mode = 'context'
+      extensions = ['*.js', '*.jsx', '*.ts', '*.tsx', '*.vue', 'package.json', 'tsconfig.json', 'tsconfig.*.json', 'jsconfig.json', '.nvmrc', '.node-version']
+      project_files = ['package.json', 'tsconfig.json', 'jsconfig.json']
+
+  [[blocks.segments]]
+    template = 'go:{{ if .Full }}{{ .Full }}{{ else }}unavailable{{ end }} '
+    foreground = '#8ec07c'
+    type = 'go'
+    style = 'plain'
+
+    [blocks.segments.options]
+      display_mode = 'context'
+      project_files = ['go.mod', 'go.work']
+
+  [[blocks.segments]]
+    template = 'java:{{ if .Full }}{{ .Full }}{{ else }}unavailable{{ end }} '
+    foreground = '#fe8019'
+    type = 'java'
+    style = 'plain'
+
+    [blocks.segments.options]
+      display_mode = 'context'
+      project_files = ['pom.xml', 'build.gradle', 'build.gradle.kts', 'settings.gradle', 'settings.gradle.kts']
+
+[[blocks]]
+  type = 'prompt'
+  alignment = 'left'
+  newline = true
+
+  [[blocks.segments]]
+    template = ' '
+    foreground = '#fb4934'
+    type = 'root'
+    style = 'plain'
+
+  [[blocks.segments]]
+    template = '>'
+    foreground = '#b8bb26'
+    type = 'status'
+    style = 'plain'
+    foreground_templates = ['{{ if .Error }}#fb4934{{ end }}']
+
+    [blocks.segments.options]
+      always_enabled = true

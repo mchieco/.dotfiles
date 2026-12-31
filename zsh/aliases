@@ -1,0 +1,10 @@
+alias ga='git add'
+alias gaa='git add --all'
+alias gb='git branch'
+alias gcb='git checkout -b'
+alias gc='git commit --verbose'
+alias gc!='git commit --verbose --amend'
+alias gp='git push'
+
+alias ls='eza'
+alias cat='bat'

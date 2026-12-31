@@ -1,0 +1,35 @@
+[user]
+	useConfigOnly = true
+[includeIf "gitdir:~/dev/work/"]
+	path = ~/.config/git/work.gitconfig
+[includeIf "gitdir:~/dev/personal/"]
+	path = ~/.config/git/personal.gitconfig
+[core]
+	editor = vim
+[diff]
+	tool = diffbandit
+	algorithm = histogram
+[difftool]
+	prompt = false
+[difftool "diffbandit"]
+	cmd = "diffbandit diff \"$LOCAL\" \"$REMOTE\""
+[difftool "zed"]
+	cmd = "zed --wait --diff \"$LOCAL\" \"$REMOTE\""
+[merge]
+	tool = diffbandit
+[mergetool]
+	prompt = false
+[mergetool "diffbandit"]
+	cmd = "diffbandit merge \"$BASE\" \"$LOCAL\" \"$REMOTE\" \"$MERGED\""
+	trustExitCode = false
+[filter "lfs"]
+	process = git-lfs filter-process
+	required = true
+	clean = git-lfs clean -- %f
+	smudge = git-lfs smudge -- %f
+[credential "https://github.com"]
+	helper = 
+	helper = !gh auth git-credential
+[credential "https://gist.github.com"]
+	helper = 
+	helper = !gh auth git-credential

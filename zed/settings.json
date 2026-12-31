@@ -1,0 +1,280 @@
+// Zed settings
+//
+// For information on how to configure Zed, see the Zed
+// documentation: https://zed.dev/docs/configuring-zed
+//
+// To see all of Zed's default settings without changing your
+// custom settings, run the `open default settings` command
+// from the command palette or from `Zed` application menu.
+{
+  "auto_install_extensions": {
+    "codebook": true,
+    "csv": true,
+    "dockerfile": true,
+    "env": true,
+    "git-firefly": true,
+    "github-actions": true,
+    "graphql": true,
+    "html": true,
+    "lua": true,
+    "make": true,
+    "monospace-icon-theme": true,
+    "prisma": true,
+    "sql": true,
+    "terraform": true,
+    "tombi": true,
+    "toml": true,
+    "xml": true,
+  },
+  "format_on_save": "on",
+  "agent_servers": {
+    "github-copilot-cli": {
+      "default_config_options": {
+        "allow_all": "off",
+        "model": "auto",
+        "mode": "https://agentclientprotocol.com/protocol/session-modes#agent",
+        "agent": "",
+      },
+      "type": "registry",
+    },
+  },
+  "colorize_brackets": true,
+  "cli_default_open_behavior": "new_window",
+  "project_panel": {
+    "dock": "left",
+    "entry_spacing": "standard",
+    "scrollbar": {
+      "show": "never",
+      "horizontal_scroll": false,
+    },
+    "indent_guides": {
+      "show": "never",
+    },
+    "starts_open": true,
+  },
+  "outline_panel": {
+    "dock": "left",
+    "button": false,
+    "scrollbar": {
+      "show": "never",
+    },
+  },
+  "collaboration_panel": {
+    "button": false,
+    "dock": "left",
+  },
+  "git_panel": {
+    "dock": "left",
+    "button": true,
+    "scrollbar": {
+      "show": "never",
+    },
+    "starts_open": false,
+  },
+  "session": {
+    "trust_all_worktrees": true,
+  },
+  "preview_tabs": {
+    "enable_preview_from_project_panel": false,
+    "enable_preview_multibuffer_from_code_navigation": false,
+  },
+  "tabs": {
+    "show_diagnostics": "all",
+    "git_status": true,
+    "file_icons": true,
+  },
+  "tab_bar": {
+    "show": true,
+    "show_nav_history_buttons": false,
+    "show_tab_bar_buttons": false,
+  },
+  "toolbar": {
+    "breadcrumbs": false,
+    "quick_actions": false,
+    "selections_menu": true,
+    "agent_review": false,
+    "code_actions": false,
+  },
+  "status_bar": {
+    "line_endings_button": true,
+    "cursor_position_button": false,
+    "show_active_file": true,
+  },
+  "icon_theme": "Monospace Icon Theme - Dark",
+  "edit_predictions": {
+    "copilot": {
+      "enable_next_edit_suggestions": true,
+    },
+    "mode": "subtle",
+    "provider": "copilot",
+  },
+  "disable_ai": false,
+  "agent": {
+    "threads_sidebar": {
+      "position": "right",
+    },
+    "dock": "right",
+  },
+  "base_keymap": "VSCode",
+  "theme": "Gruvbox Dark Soft",
+  "telemetry": {
+    "diagnostics": true,
+    "metrics": false,
+  },
+  "terminal": {
+    "flexible": true,
+    "bell": "system",
+    "dock": "bottom",
+    "font_family": "Monaspace Krypton NF",
+    "font_size": 22,
+    "toolbar": {
+      "breadcrumbs": false,
+    },
+    "scrollbar": {
+      "show": "never",
+    },
+  },
+  "search": {
+    "button": false,
+  },
+  "inlay_hints": {
+    "enabled": true,
+    "show_type_hints": true,
+    "show_parameter_hints": true,
+    "show_other_hints": true,
+    "show_background": true,
+  },
+  "show_whitespaces": "selection",
+  "vim_mode": true,
+  "ui_font_family": "Monaspace Krypton NF",
+  "buffer_font_family": "Monaspace Krypton NF",
+  "ui_font_size": 22,
+  "buffer_font_size": 22,
+  "file_types": {
+    "GitHub Actions": [
+      "**/.github/workflows/*.yml",
+      "**/.github/workflows/*.yaml",
+    ],
+  },
+  "enable_language_server": true,
+  "hover_popover_enabled": true,
+  "hover_popover_delay": 150,
+  "hover_popover_sticky": true,
+  "hover_popover_hiding_delay": 300,
+  "diff_view_style": "split",
+  "scrollbar": {
+    "show": "never",
+    "cursors": false,
+    "git_diff": false,
+    "search_results": false,
+    "selected_text": false,
+    "selected_symbol": false,
+    "axes": {
+      "horizontal": false,
+      "vertical": false,
+    },
+  },
+  "languages": {
+    "Go": {
+      "enable_language_server": true,
+      "language_servers": ["gopls"],
+    },
+    "TOML": {
+      "language_servers": ["tombi"],
+    },
+    "TypeScript": {
+      "code_actions_on_format": {
+        "source.removeUnusedImports": true,
+        "source.organizeImports": true,
+      },
+      "format_on_save": "on",
+      "inlay_hints": {
+        "enabled": false,
+      },
+      "formatter": ["auto", { "code_action": "source.fixAll.eslint" }],
+    },
+    "Python": {
+      "language_servers": ["ty", "ruff"],
+      "format_on_save": "on",
+      "formatter": [
+        {
+          "code_action": "source.organizeImports.ruff",
+        },
+        {
+          "code_action": "source.fixAll.ruff",
+        },
+        {
+          "language_server": {
+            "name": "ruff",
+          },
+        },
+      ],
+    },
+    "Terraform": {
+      "formatter": "language_server",
+      "format_on_save": "on",
+    },
+    "HCL": {
+      "formatter": "language_server",
+      "format_on_save": "on",
+    },
+  },
+  "lsp": {
+    "yaml-language-server": {
+      "settings": {
+        "yaml": {
+          "customTags": [
+            "!And scalar",
+            "!And mapping",
+            "!And sequence",
+            "!If scalar",
+            "!If mapping",
+            "!If sequence",
+            "!Not scalar",
+            "!Not mapping",
+            "!Not sequence",
+            "!Equals scalar",
+            "!Equals mapping",
+            "!Equals sequence",
+            "!Or scalar",
+            "!Or mapping",
+            "!Or sequence",
+            "!FindInMap scalar",
+            "!FindInMap mappping",
+            "!FindInMap sequence",
+            "!Base64 scalar",
+            "!Base64 mapping",
+            "!Base64 sequence",
+            "!Cidr scalar",
+            "!Cidr mapping",
+            "!Cidr sequence",
+            "!Ref scalar",
+            "!Ref mapping",
+            "!Ref sequence",
+            "!Sub scalar",
+            "!Sub mapping",
+            "!Sub sequence",
+            "!GetAtt scalar",
+            "!GetAtt mapping",
+            "!GetAtt sequence",
+            "!GetAZs scalar",
+            "!GetAZs mapping",
+            "!GetAZs sequence",
+            "!ImportValue scalar",
+            "!ImportValue mapping",
+            "!ImportValue sequence",
+            "!Select scalar",
+            "!Select mapping",
+            "!Select sequence",
+            "!Split scalar",
+            "!Split mapping",
+            "!Split sequence",
+            "!Join scalar",
+            "!Join mapping",
+            "!Join sequence",
+          ],
+        },
+      },
+    },
+  },
+}

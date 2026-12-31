@@ -1,0 +1,11 @@
+.DS_Store
+.zsh_history
+.viminfo
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+gh/hosts.yml
+mise/*.local.toml

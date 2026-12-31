@@ -1,0 +1,17 @@
+[schema]
+enabled = true
+
+# Associate all mise config files with the correct schema
+[[schemas]]
+path = "https://mise.jdx.dev/schema/mise.json"
+include = [
+  "**/mise.toml",
+  "**/mise.*.toml",  # mise.local.toml, mise.<env>.toml, mise.windows.toml, ...
+  "**/.mise.toml",
+  "**/.mise.*.toml",  # dotfile variants
+  "**/mise/config.toml",
+  "**/.mise/config.toml",
+  "**/.config/mise.toml",
+  "**/.config/mise/config.toml",
+  "**/.config/mise/conf.d/*.toml",
+]

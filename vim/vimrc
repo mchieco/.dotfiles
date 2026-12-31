@@ -1,0 +1,49 @@
+set nocompatible
+filetype plugin indent on
+syntax on
+
+set number
+set ruler
+set ignorecase
+set smartcase
+set incsearch
+set hlsearch
+set background=dark
+
+if has("termguicolors") && ($COLORTERM ==# "truecolor" || $COLORTERM ==# "24bit")
+  set termguicolors
+endif
+
+" Insert mode: steady bar
+let &t_SI = "\e[6 q"
+" Replace mode: steady underline
+let &t_SR = "\e[4 q"
+" Normal mode: steady block
+let &t_EI = "\e[2 q"
+
+" reset the cursor on start
+augroup myCmds
+au!
+autocmd VimEnter * silent !echo -ne "\e[2 q"
+augroup END
+
+" A small Gruvbox Dark Soft palette, with 256-color fallbacks.
+highlight Normal       ctermfg=223 ctermbg=236 guifg=#ebdbb2 guibg=#32302f
+highlight Comment      ctermfg=245 ctermbg=NONE guifg=#928374 guibg=NONE
+highlight Constant     ctermfg=175 ctermbg=NONE guifg=#d3869b guibg=NONE
+highlight Identifier   ctermfg=109 ctermbg=NONE guifg=#83a598 guibg=NONE
+highlight Statement    ctermfg=167 ctermbg=NONE guifg=#fb4934 guibg=NONE
+highlight PreProc      ctermfg=142 ctermbg=NONE guifg=#b8bb26 guibg=NONE
+highlight Type         ctermfg=214 ctermbg=NONE guifg=#fabd2f guibg=NONE
+highlight Special      ctermfg=208 ctermbg=NONE guifg=#fe8019 guibg=NONE
+highlight LineNr       ctermfg=243 ctermbg=NONE guifg=#7c6f64 guibg=NONE
+highlight CursorLineNr ctermfg=214 ctermbg=NONE guifg=#fabd2f guibg=NONE
+highlight Visual       ctermfg=NONE ctermbg=239 guifg=NONE guibg=#504945
+highlight Search       ctermfg=235 ctermbg=214 guifg=#282828 guibg=#fabd2f
+highlight IncSearch    ctermfg=235 ctermbg=208 guifg=#282828 guibg=#fe8019
+highlight StatusLine   ctermfg=223 ctermbg=239 guifg=#ebdbb2 guibg=#504945
+highlight StatusLineNC ctermfg=245 ctermbg=237 guifg=#928374 guibg=#3c3836
+highlight DiffAdd      ctermfg=NONE ctermbg=58 guifg=NONE guibg=#3c5a36
+highlight DiffChange   ctermfg=NONE ctermbg=66 guifg=NONE guibg=#3c5550
+highlight DiffDelete   ctermfg=167 ctermbg=52 guifg=#fb4934 guibg=#5b3030
+highlight DiffText     ctermfg=NONE ctermbg=24 guifg=NONE guibg=#376b69

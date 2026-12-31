@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+
+for command in fzf rex jq; do
+  if ! command -v "$command" >/dev/null 2>&1; then
+    printf '%s is not installed or not on PATH.\n' "$command" >&2
+    exit 1
+  fi
+done
+
+# Use ~/dev when REX_WORKSPACE_DIR is unset or empty.
+project="${REX_WORKSPACE_DIR:-$HOME/dev}"
+
+selected=$(find "$project" -mindepth 2 -maxdepth 2 -type d | fzf --prompt='Project > ')
+# fzf exits 1 for no match and 130 when interrupted; propagate other errors.
+case $? in
+  0) ;;
+  1|130) exit 0 ;;
+  *) exit $? ;;
+esac
+
+# Strip the longest prefix ending in / to get the directory name.
+name="${selected##*/}"
+sessions=$(rex ls --json) || exit $?
+session=$(jq -r --arg name "$name" \
+  'first(.sessions[] | select(.label == $name) | .session_id) // empty' <<< "$sessions") || exit $?
+if [[ -z "$session" ]]; then
+  session=$(rex new "$name" -c "$selected") || exit $?
+fi
+
+if ! rex do session.select "session_id=$session"; then
+  printf 'Could not display session %s in Rex.\n' "$session" >&2
+  exit 1
+fi

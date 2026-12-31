@@ -1,0 +1,95 @@
+typeset -U path cdpath fpath
+fpath+=("$HOME/.local/share/zsh/site-functions")
+
+HISTSIZE=5000                     # Lines kept in memory during session
+SAVEHIST=50000                    # Lines saved to history file
+HISTFILE="$HOME/.zsh_history"
+
+setopt EXTENDED_HISTORY          # Record timestamp in history
+setopt SHARE_HISTORY             # Share history across sessions
+setopt INC_APPEND_HISTORY        # Write to history immediately
+setopt HIST_IGNORE_ALL_DUPS      # Remove older duplicates
+setopt HIST_REDUCE_BLANKS        # Remove superfluous blanks
+setopt HIST_IGNORE_SPACE         # Ignore commands starting with space
+setopt HIST_VERIFY               # Show command before execution from history
+setopt HIST_BEEP                 # Beep when accessing nonexistent history
+setopt HIST_EXPIRE_DUPS_FIRST    # Expire duplicates first when trimming
+setopt HIST_FIND_NO_DUPS         # Don't display duplicates in search
+setopt HIST_SAVE_NO_DUPS         # Don't write duplicates to history file
+
+ZSH_CACHE_DIR="$HOME/.zsh_cache"
+mkdir -p "$ZSH_CACHE_DIR"
+
+# Initialize completion with smart caching (regenerate once per 24 hours)
+autoload -Uz compinit
+setopt EXTENDEDGLOB
+
+local zcompdump="$ZSH_CACHE_DIR/.zcompdump"
+if [[ -n $zcompdump(#qNmh+24) ]]; then
+    compinit -i -d "$zcompdump"  # Full regeneration
+else
+    compinit -C -i -d "$zcompdump"  # Skip security check, use cache
+fi
+
+unsetopt EXTENDEDGLOB
+
+# Case-insensitive completion with smart matching
+zstyle ':completion:*' matcher-list \
+    'm:{a-zA-Z}={A-Za-z}' 'r:|=*' 'l:|=* r:|=*'
+
+# Visual settings
+zstyle ':completion:*' menu select              # Interactive menu selection
+[[ -n "${LS_COLORS:-}" ]] && zstyle ':completion:*' list-colors ${(s.:.)LS_COLORS}
+zstyle ':completion:*' group-name ''            # Group completions by type
+zstyle ':completion:*' verbose yes              # Verbose descriptions
+
+# Performance settings
+zstyle ':completion:*' use-compctl false        # Don't use old compctl
+zstyle ':completion:*' rehash true              # Auto-find new executables
+zstyle ':completion:*' accept-exact '*(N)'      # Speed up path completion
+zstyle ':completion:*' cache-path "$ZSH_CACHE_DIR"  # Cache location
+
+
+# Created by Zap installer
+[ -f "${XDG_DATA_HOME:-$HOME/.local/share}/zap/zap.zsh" ] && source "${XDG_DATA_HOME:-$HOME/.local/share}/zap/zap.zsh"
+
+plug "Aloxaf/fzf-tab"
+plug "zsh-users/zsh-history-substring-search"
+plug "zsh-users/zsh-autosuggestions"
+plug "zsh-users/zsh-completions"
+plug "zsh-users/zsh-syntax-highlighting"      # MUST BE LAST
+
+export ZSH="$HOME/.zsh"
+
+ZSH_AUTOSUGGEST_CLEAR_WIDGETS+=(
+    bracketed-paste
+    up-line-or-search
+    down-line-or-search
+    expand-or-complete
+    accept-line
+    push-line-or-edit
+)
+
+[[ -f ~/.zsh_aliases ]] && source ~/.zsh_aliases
+
+# Fuzzy finder integration
+fzf_shell_dir="/opt/homebrew/opt/fzf/shell"
+if [[ -r "$fzf_shell_dir/completion.zsh" ]]; then
+    source "$fzf_shell_dir/completion.zsh"
+fi
+if [[ -r "$fzf_shell_dir/key-bindings.zsh" ]]; then
+    source "$fzf_shell_dir/key-bindings.zsh"
+elif [[ -f ~/.fzf.zsh ]]; then
+    source ~/.fzf.zsh
+fi
+unset fzf_shell_dir
+
+export FZF_CTRL_T_OPTS='--walker-skip=.git,node_modules,.venv,target,build,dist,__pycache__'
+
+# mise comes before all mise tools
+eval "$(mise activate zsh)"
+
+eval "$(pay-respects zsh --alias)"
+eval "$(zoxide init zsh --cmd cd)"
+eval "$(oh-my-posh init zsh --config ~/.config/oh-my-posh/config.toml --strict)"
+bindkey -s ^f "rex-sessionizer\n"

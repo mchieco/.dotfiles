@@ -1,0 +1,143 @@
+[settings]
+idiomatic_version_file_enable_tools = ["python", "node", "java", "go"]
+python.github_attestations = false
+python.uv_venv_auto = "source"
+minimum_release_age = "2d"
+
+[tools]
+node = "latest"
+python = "latest"
+uv = "latest"
+java = "latest"
+maven = "latest"
+go = "latest"
+"aqua:iffse/pay-respects" = "latest"
+ripgrep = "latest"
+gh = "latest"
+bat = "latest"
+eza = "latest"
+zoxide = "latest"
+oh-my-posh = "latest"
+"aqua:DataDog/pup" = "latest"
+terraform = "latest"
+"github:CoreyKaylor/diffbandit" = "latest"
+copilot-cli = "latest"
+ruff = "latest"
+mas = "latest"
+yq = "latest"
+jq = "latest"
+
+[bootstrap.packages]
+"brew:colima" = "latest"
+"brew:docker" = "latest"
+"brew:felixkratz/formulae/borders" = "latest"
+"brew:fzf" = "latest"
+"brew:git-lfs" = "latest"
+"brew:make" = "latest"
+"brew-cask:deskpad" = "latest"
+"brew-cask:font-monaspace-nf" = "latest"
+"brew-cask:handy" = "latest"
+"brew-cask:mos" = "latest"
+"brew-cask:raycast" = "latest"
+"brew-cask:rex-app" = "latest"
+"brew-cask:zed" = "latest"
+"mas:441258766" = "latest"  # Magnet
+"brew-cask:dimble" = "latest"
+
+[bootstrap.hooks.post-tools]
+run = 'if [ "$(uname -s)" = Darwin ]; then mise bootstrap packages apply --manager mas --yes; fi'
+
+[bootstrap.hooks.pre-defaults]
+run = 'mkdir -p "$HOME/screenshots" "$HOME/dev/personal" "$HOME/dev/work"'
+
+[bootstrap.settings.macos.dock]
+autohide = true
+orientation = "right"
+magnification = false
+show_recents = false
+
+[bootstrap.settings.macos.finder]
+preferred_view_style = "list"
+show_all_files = true
+show_pathbar = true
+show_status_bar = true
+show_extensions_warning = false
+
+[bootstrap.settings.macos.defaults."com.apple.dock"]
+tilesize = 53.0
+largesize = 66.0
+mru-spaces = false
+
+[bootstrap.settings.macos.defaults."com.apple.finder"]
+FXDefaultSearchScope = "SCcf"
+
+[bootstrap.settings.macos.defaults.NSGlobalDomain]
+ApplePressAndHoldEnabled = "0"
+AppleShowAllExtensions = true
+InitialKeyRepeat = 30.0
+KeyRepeat = 2.0
+
+[bootstrap.settings.macos.defaults."com.apple.Spotlight"]
+"NSStatusItem VisibleCC Item-0" = false
+
+[bootstrap.settings.macos.defaults."com.apple.screencapture"]
+location = "{{ env.HOME }}/screenshots"
+
+[bootstrap.settings.macos.defaults."com.apple.WindowManager"]
+GloballyEnabled = false
+EnableStandardClickToShowDesktop = false
+StandardHideWidgets = false
+StageManagerHideWidgets = true
+
+[bootstrap.settings.macos.defaults."com.raycast.macos"]
+raycastGlobalHotkey = "Command-49"
+
+[[bootstrap.settings.macos.defaults_entries]]
+domain = "com.apple.ImageCapture"
+key = "disableHotPlug"
+host = "current"
+value = true
+
+# Preserve disabled input-source and Spotlight shortcuts without replacing the
+# rest of macOS's shortcut dictionary.
+[[bootstrap.settings.macos.defaults_entries]]
+domain = "com.apple.symbolichotkeys"
+key = "AppleSymbolicHotKeys"
+path = ["60", "enabled"]
+value = false
+
+[[bootstrap.settings.macos.defaults_entries]]
+domain = "com.apple.symbolichotkeys"
+key = "AppleSymbolicHotKeys"
+path = ["61", "enabled"]
+value = false
+
+[[bootstrap.settings.macos.defaults_entries]]
+domain = "com.apple.symbolichotkeys"
+key = "AppleSymbolicHotKeys"
+path = ["64", "enabled"]
+value = false
+
+[[bootstrap.settings.macos.defaults_entries]]
+domain = "com.apple.symbolichotkeys"
+key = "AppleSymbolicHotKeys"
+path = ["65", "enabled"]
+value = false
+
+[dotfiles]
+"~/.colima/default/colima.yaml" = { source = "~/dev/personal/dotfiles/colima/colima.yaml", mode = "symlink" }
+"~/.config/borders/bordersrc" = { source = "~/dev/personal/dotfiles/borders/bordersrc", mode = "symlink" }
+"~/.config/gh/config.yml" = { source = "~/dev/personal/dotfiles/gh/config.yml", mode = "symlink" }
+"~/.config/git/personal.gitconfig" = { source = "~/dev/personal/dotfiles/git/personal.gitconfig", mode = "symlink" }
+"~/.config/oh-my-posh/config.toml" = { source = "~/dev/personal/dotfiles/oh-my-posh/config.toml", mode = "symlink" }
+"~/.config/rex/gruvbox-dark.conf" = { source = "~/dev/personal/dotfiles/rex/gruvbox-dark.conf", mode = "symlink" }
+"~/.config/rex/init.lua" = { source = "~/dev/personal/dotfiles/rex/init.lua", mode = "symlink" }
+"~/.config/rex/settings.lua" = { source = "~/dev/personal/dotfiles/rex/settings.lua", mode = "symlink" }
+"~/.config/tombi/config.toml" = { source = "~/dev/personal/dotfiles/tombi/config.toml", mode = "symlink" }
+"~/.config/zed" = { source = "~/dev/personal/dotfiles/zed", mode = "symlink-each" }
+"~/.local/bin/rex-sessionizer" = { source = "~/dev/personal/dotfiles/rex/rex-sessionizer", mode = "symlink" }
+"~/.gitconfig" = { source = "~/dev/personal/dotfiles/git/config", mode = "symlink" }
+"~/.vimrc" = { source = "~/dev/personal/dotfiles/vim/vimrc", mode = "symlink" }
+"~/.zprofile" = { source = "~/dev/personal/dotfiles/zsh/zprofile", mode = "symlink" }
+"~/.zsh_aliases" = { source = "~/dev/personal/dotfiles/zsh/aliases", mode = "symlink" }
+"~/.zshrc" = { source = "~/dev/personal/dotfiles/zsh/zshrc", mode = "symlink" }
